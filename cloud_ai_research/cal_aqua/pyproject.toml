@@ -1,0 +1,45 @@
+# Copyright 2026 The Cloud AI Research Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cal-aqua"
+version = "0.1.0"
+description = "CAL-AQUA: cross-fitted quantile-band adapters on a frozen tabular foundation model (Causilo 1.5)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+dependencies = [
+  # Causilo 1.5 network internals are used directly, so the release is pinned exactly.
+  "causilo==1.5.1",
+  "torch>=2.13",
+  "numpy",
+  "pandas",
+  "scikit-learn",
+]
+
+[project.optional-dependencies]
+# The TabArena system (`cal_aqua.system`) and the Causilo 1.5 wrapper it builds on (`cal_aqua.model`)
+# need TabArena with the Causilo-1.5 entrant, which is newer than the PyPI release. Not a hard dependency:
+# when TabArena installs CAL-AQUA through its own extra, its checkout is used.
+tabarena = [
+  "tabarena[benchmark] @ git+https://github.com/autogluon/tabarena.git@8fd77628be3286d4802f08151a1bc27541f86d29#subdirectory=packages/tabarena",
+]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["cal_aqua*"]
